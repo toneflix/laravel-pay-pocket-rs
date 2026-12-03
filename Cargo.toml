@@ -1,0 +1,33 @@
+[package]
+name = "laravel-pay-pocket"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "A multi-wallet Laravel Rust package with transaction logging and payments."
+license = "MIT"
+repository = "https://github.com/toneflix/laravel-pay-pocket-rs"
+readme = "README.md"
+keywords = ["laravel", "wallet", "payments", "pay-pocket"]
+categories = ["web-programming", "database"]
+include = ["src/**", "database/migrations/**", "build.rs", "Cargo.toml", "README.md", "LICENSE.md"]
+
+[lib]
+name = "pay_pocket"
+
+[dependencies]
+laravel-rust = { version = "0.1.6", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.1.6", default-features = false, features = ["database-sqlite"] }
+
+[features]
+default = []
+postgres = ["laravel-rust/database-postgres"]
+mysql = ["laravel-rust/database-mysql"]
+sqlite = ["laravel-rust/database-sqlite"]
+
+[package.metadata.docs.rs]
+features = ["sqlite"]
