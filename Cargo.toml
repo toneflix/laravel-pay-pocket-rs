@@ -15,13 +15,13 @@ include = ["src/**", "database/migrations/**", "build.rs", "Cargo.toml", "README
 name = "pay_pocket"
 
 [dependencies]
-laravel-rust = { version = "0.1.6", default-features = false, features = ["database"] }
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
-laravel-rust = { version = "0.1.6", default-features = false, features = ["database-sqlite"] }
+laravel-rust = { version = "0.2.0", default-features = false, features = ["database-sqlite"] }
 
 [features]
 default = []
