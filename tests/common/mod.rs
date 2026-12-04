@@ -15,6 +15,8 @@ pub struct User {
     pub updated_at: Option<Timestamp>,
 }
 
+laravel::db::migrations!(fn migrations = "tests/database/migrations");
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .for_testing(env!("CARGO_MANIFEST_DIR"))
@@ -22,7 +24,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_providers(|providers| {
             providers.add(PayPocketServiceProvider);
         })
-        .with_migrations(laravel::db::migrations!("tests/database/migrations"))
+        .with_migrations(migrations())
         .refresh_database()
 }
 
