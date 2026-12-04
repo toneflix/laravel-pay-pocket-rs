@@ -1,6 +1,6 @@
 [package]
 name = "laravel-pay-pocket"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2024"
 rust-version = "1.99"
 description = "A multi-wallet Laravel Rust package with transaction logging and payments."
